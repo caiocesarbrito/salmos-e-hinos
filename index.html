@@ -359,7 +359,7 @@ function trocarAba(a){
 for(const x of['numero','busca','favoritos'])$('aba-'+x).onclick=()=>{trocarAba(x);scrollTo(0,0);if(x==='busca')$('q').focus()};
 
 /* ---------- leitura ---------- */
-// só oferece repetir quando há um único estribilho, logo após a 1ª estrofe, sem instruções especiais
+// só oferece repetir quando há um único coro, logo após a 1ª estrofe, sem instruções especiais
 function podeRepetir(h){
   const c=h.blocos.filter(b=>b.k==='estrofe'||b.k==='coro');
   return c.length>2&&c[1].k==='coro'&&c.filter(b=>b.k==='coro').length===1&&!h.blocos.some(b=>b.k==='obs'||b.k==='parte');
@@ -376,7 +376,7 @@ function desenhar(){
     else if(b.k==='nota')pe+=`<p class="p">Nota: ${esc(b.l[0])}</p>`;
     else corpo+=`<p class="p">${esc(b.l[0])}</p>`;
   }
-  $('letra').innerHTML=(rep?`<label id="op"><input type="checkbox" id="repetir"${repetir?' checked':''}>Repetir o estribilho após cada estrofe</label>`:'')+corpo+pe;
+  $('letra').innerHTML=(rep?`<label id="op"><input type="checkbox" id="repetir"${repetir?' checked':''}>Repetir o coro após cada estrofe</label>`:'')+corpo+pe;
 }
 $('letra').onchange=e=>{if(e.target.id==='repetir'){repetir=e.target.checked;gravar('repetir',repetir);desenhar();$('repetir').focus()}};
 function aplicarTamanho(){document.documentElement.style.setProperty('--fs',tamanho+'px');gravar('tamanho',tamanho)}
