@@ -1,6 +1,6 @@
 // Guarda o hinário no aparelho para funcionar sem internet.
 // Ao alterar qualquer arquivo, mude a versão abaixo.
-const CACHE = 'salmos-e-hinos-v7';
+const CACHE = 'salmos-e-hinos-v8';
 const ARQUIVOS = [
   './', 'index.html', 'hinos.json', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png',
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2',
