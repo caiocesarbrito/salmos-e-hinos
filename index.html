@@ -26,7 +26,8 @@ button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .tema svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<script>try{const t=JSON.parse(localStorage.getItem('sh-tema'));if(t)document.documentElement.dataset.tema=t}catch{}</script>
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.convite=e;dispatchEvent(new Event('convite-pronto'))});
+try{const t=JSON.parse(localStorage.getItem('sh-tema'));if(t)document.documentElement.dataset.tema=t}catch{}</script>
 </head>
 <body>
 
@@ -41,6 +42,11 @@ nav{border-bottom:1px solid var(--linha)}nav>div{display:flex;gap:4px;max-width:
 nav button{flex:1;min-height:46px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent}
 nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #atualizar{width:100%;min-height:48px;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:700}
+#instalar{display:flex;align-items:center;gap:8px;padding:8px 4px 8px 16px;border-bottom:1px solid var(--linha);font-size:15px;line-height:1.3}
+#instalar span{flex:1}
+#instalar button{flex:none;min-height:44px}
+#instalar-sim{padding:0 16px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+#instalar-nao{width:44px;font-size:26px;line-height:1;color:var(--sub)}
 #numero{flex:1;display:flex;flex-direction:column}
 .palco{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:520px;width:100%;margin:0 auto;padding:16px}
 #quadro{display:flex;gap:10px;justify-content:center}
@@ -61,7 +67,8 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #teclas #abrir{background:var(--ink);color:var(--bg)}
 #teclas #abrir:disabled{background:none;color:var(--sub);cursor:default}
 nav button{white-space:nowrap;padding:0 4px;flex:auto}
-@media(max-height:640px){#recentes{display:none}.palco{gap:8px;padding-block:8px}#quadro b{height:92px;font-size:54px;border-width:4px}}
+@media(max-height:760px){.palco{gap:8px;padding-block:8px}#quadro b{height:92px;font-size:54px;border-width:4px}}
+@media(max-height:640px){#recentes{display:none}#quadro b{height:78px;font-size:46px}}
 </style>
 <main id="inicio">
   <div class="marca topo">
@@ -76,6 +83,12 @@ nav button{white-space:nowrap;padding:0 4px;flex:auto}
   </div></nav>
 
   <button id="atualizar" hidden>Nova versão disponível, toque para atualizar</button>
+
+  <div id="instalar" hidden>
+    <span>Use o hinário como aplicativo, mesmo sem internet</span>
+    <button id="instalar-sim">Adicionar</button>
+    <button id="instalar-nao" aria-label="Agora não">×</button>
+  </div>
 
   <section id="numero" role="tabpanel" aria-labelledby="aba-numero">
     <div style="flex:1;display:flex"><div class="palco">
@@ -202,11 +215,34 @@ details h3{font:700 15px var(--sans);color:var(--ink);margin:18px 0 0}
     <p>Site do hinário: <a href="https://salmosehinos.com.br/">salmosehinos.com.br</a></p>
     <h3>Letras</h3>
     <p>Autores, tradutores e adaptadores estão indicados ao fim de cada hino, como constam no hinário.</p>
+    <div id="instalar-cred" hidden>
+      <h3>Instalar no celular</h3>
+      <p>Coloque o hinário na tela inicial para abrir como um aplicativo, mesmo sem internet.</p>
+      <button id="instalar-cred-sim">Adicionar à tela inicial</button>
+    </div>
     <h3>Sobre este site</h3>
     <p>Projeto pessoal, gratuito e não oficial, feito para consulta durante o culto. Não tem vínculo com a Igreja Evangélica Fluminense nem com qualquer outra igreja ou editora, e não foi autorizado nem revisado por elas.</p>
     <p>É titular de algum direito e quer corrigir um crédito ou pedir a retirada de um conteúdo? Abra um aviso em <a href="https://github.com/caiocesarbrito/salmos-e-hinos/issues">github.com/caiocesarbrito/salmos-e-hinos/issues</a>.</p>
   </article>
 </main>
+
+<style>
+#instalar-cred-sim,#passos button{min-height:48px;padding:0 20px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+#passos{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px 20px;border:1px solid var(--linha);border-radius:18px;background:var(--bg);color:var(--ink);font-size:17px}
+#passos::backdrop{background:rgba(0,0,0,.6)}
+#passos h2{font:700 22px/1.2 var(--sans);margin:0 0 14px}
+#passos ol{margin:0 0 18px;padding:0;list-style:none;counter-reset:p}
+#passos li{position:relative;padding:10px 0 10px 42px;counter-increment:p}
+#passos li::before{content:counter(p);position:absolute;left:0;top:9px;width:28px;height:28px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:50%;font-weight:700;font-size:15px}
+#passos svg{width:24px;height:24px;vertical-align:-5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#passos small{display:block;font-size:15px;color:var(--sub)}
+#passos button{width:100%}
+</style>
+<dialog id="passos" aria-labelledby="passos-t">
+  <h2 id="passos-t">Adicionar à tela inicial</h2>
+  <ol id="passos-l"></ol>
+  <button id="passos-ok">Entendi</button>
+</dialog>
 
 <script>
 {
@@ -255,6 +291,7 @@ $('teclas').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.
 $('previa').onclick=abrirNumero;
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('passos').open)return;
   if(atual){if(e.key==='Escape')voltar();return}
   if(aba!=='numero'||$('inicio').hidden)return;
   if(/^\d$/.test(e.key))tecla(e.key);
@@ -480,6 +517,55 @@ const iniciar=d=>{if(d?.aba){num=d.num||'';$('q').value=d.q||'';trocarAba(d.aba)
 hot?.ready?hot.ready(iniciar):iniciar(hot?.data);
 addEventListener('claude:export',e=>e.detail.setRows('#lista',hinos.map(h=>({'Número':h.num,'Título':h.titulo,'Assunto':[h.secao,h.tema].filter(Boolean).join(', '),'Letra':versos(h).join(' / ')}))));
 
+/* ---------- convite para instalar ---------- */
+const ua=navigator.userAgent;
+const ehIphone=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const dentroDeApp=/FBAN|FBAV|Instagram|WhatsApp|Line\//.test(ua); // navegador embutido não instala
+const instalado=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const ICONE_COMPARTILHAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+const DIAS_SEM_CONVITE=30;
+function mostrarPassos(){
+  const passos=dentroDeApp&&ehIphone?[
+      'Abra o menu deste aplicativo (<b>•••</b>) e escolha <b>Abrir no Safari</b> ou <b>Abrir no navegador</b>.',
+      'No Safari, toque de novo em <b>Adicionar</b>, no alto do hinário.']
+    :dentroDeApp?[
+      'Abra o menu deste aplicativo (<b>⋮</b>) e escolha <b>Abrir no Chrome</b> ou <b>Abrir no navegador</b>.',
+      'No navegador, toque de novo em <b>Adicionar</b>, no alto do hinário.']
+    :ehIphone?[
+      `Toque em <b>Compartilhar</b> ${ICONE_COMPARTILHAR} na barra do navegador.<small>Se não encontrar, toque antes em <b>•••</b>.</small>`,
+      'Role a lista e toque em <b>Adicionar à Tela de Início</b>.<small>Se não aparecer, toque em <b>Ver mais</b> ou <b>Mais</b>.</small>',
+      'Toque em <b>Adicionar</b>, no alto da tela.']
+    :[
+      'Abra o menu do navegador (<b>⋮</b>).',
+      'Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar aplicativo</b>.',
+      'Confirme.'];
+  $('passos-l').innerHTML=passos.map(p=>`<li>${p}</li>`).join('');
+  $('passos').showModal();
+}
+async function instalar(){
+  const convite=window.convite;
+  if(!convite)return mostrarPassos();
+  window.convite=null; // o navegador só deixa usar cada convite uma vez
+  convite.prompt();
+  const {outcome}=await convite.userChoice;
+  if(outcome==='accepted')esconderConvite();
+}
+function esconderConvite(){$('instalar').hidden=true;gravar('convite',Date.now())}
+function oferecerInstalacao(){
+  if(instalado())return;
+  $('instalar-cred').hidden=false;
+  const celular=matchMedia('(pointer:coarse)').matches;
+  const recusouHaPouco=Date.now()-ler('convite',0)<DIAS_SEM_CONVITE*864e5;
+  // no Android sem convite do navegador, o app pode já estar instalado: não insiste
+  const podeOferecer=window.convite||ehIphone||dentroDeApp||/Android.*Firefox/.test(ua);
+  if(celular&&podeOferecer&&!recusouHaPouco)$('instalar').hidden=false;
+}
+$('instalar-sim').onclick=$('instalar-cred-sim').onclick=instalar;
+$('instalar-nao').onclick=esconderConvite;
+$('passos-ok').onclick=()=>$('passos').close();
+$('passos').onclick=e=>{if(e.target===$('passos'))$('passos').close()};
+addEventListener('appinstalled',()=>{esconderConvite();$('instalar-cred').hidden=true});
+
 // Baixa a versão nova em segundo plano e só troca quando a pessoa toca no aviso
 async function vigiarVersao(){
   const sw=navigator.serviceWorker,reg=await sw.register('sw.js');
@@ -507,6 +593,7 @@ async function vigiarVersao(){
 if(self===top&&'serviceWorker'in navigator&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){
   document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png">');
   vigiarVersao().catch(()=>{});
+  oferecerInstalacao();addEventListener('convite-pronto',oferecerInstalacao);
 }
 }
 </script>
