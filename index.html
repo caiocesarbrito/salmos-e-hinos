@@ -52,6 +52,8 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 #recentes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:44px}
 #recentes button{min-height:44px;min-width:56px;padding:0 14px;border:1px solid var(--sub);border-radius:22px;font-weight:700}
 #faixa{background:var(--painel);border-top:1px solid var(--linha);padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
+/* no iPhone, dois toques na borda de baixo abrem a Siri: deixa um respiro no app instalado */
+@media(display-mode:standalone){#faixa{padding-bottom:36px}}
 #teclas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:496px;margin:0 auto}
 #teclas button{height:clamp(46px,8vh,72px);background:var(--tecla);border-radius:14px;font:700 26px/1 var(--sans)}
 #teclas button:active{background:var(--marca)}
@@ -114,7 +116,8 @@ details h3{font:700 15px var(--sans);color:var(--ink);margin:18px 0 0}
 </main>
 
 <style>
-#leitor header{position:sticky;top:0;z-index:1;display:flex;align-items:center;padding:4px 6px;border-bottom:1px solid var(--linha)}
+#barra{position:sticky;top:0;z-index:1}
+#leitor header{display:flex;align-items:center;padding:4px 6px;border-bottom:1px solid var(--linha)}
 #leitor header button{min-width:46px;height:48px;font-weight:700;font-size:17px}
 #leitor header #voltar{padding:0 12px 0 8px;margin-right:auto}
 #fav svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
@@ -142,34 +145,39 @@ details h3{font:700 15px var(--sans);color:var(--ink);margin:18px 0 0}
 #leitor footer a:last-child{text-align:right;margin-left:auto}
 </style>
 <main id="leitor" hidden>
-  <header class="topo">
+  <div id="barra" class="topo">
+  <header>
     <button id="voltar">‹ Outro número</button>
     <button id="menor" aria-label="Diminuir a letra">A−</button>
     <button id="maior" aria-label="Aumentar a letra">A+</button>
     <button class="tema"></button>
     <button id="fav" aria-label="Favorito" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
   </header>
+  <div id="rolagem" role="group" aria-label="Rolagem automática">
+    <button id="rolar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
+    <input id="velocidade" type="range" min="0" max="20" step="1" aria-label="Velocidade da rolagem">
+    <output id="nivel" for="velocidade"></output>
+  </div>
+  </div>
   <div class="capa"><div><h2 id="titulo" tabindex="-1" style="outline:0"></h2><p id="tema"></p></div></div>
   <article id="letra"></article>
   <footer><div id="vizinhos"></div><p class="direitos">Salmos e Hinos, 5ª edição. © 1975 Igreja Evangélica Fluminense. <a href="#creditos">Créditos e direitos</a></p></footer>
-  <div id="rolagem" role="group" aria-label="Rolagem automática">
-    <button id="rolar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button>
-    <button id="mais-lento" aria-label="Rolar mais devagar">−</button>
-    <span id="velocidade" aria-live="polite"></span>
-    <button id="mais-rapido" aria-label="Rolar mais rápido">+</button>
-  </div>
 </main>
 
 <style>
 #leitor{min-height:100%;display:flex;flex-direction:column}
 #leitor footer{margin-top:auto}
 #letra{width:100%}
-#rolagem{position:sticky;bottom:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 12px;background:var(--bg);border-top:1px solid var(--linha)}
-#rolagem button{min-width:48px;height:46px;font-weight:700;font-size:22px}
-#rolagem button:disabled{color:var(--sub);opacity:.5;cursor:default}
-#rolagem #rolar{display:flex;align-items:center;justify-content:center;gap:8px;min-width:128px;margin-right:auto;border-radius:12px;background:var(--ink);color:var(--bg);font-size:17px}
-#rolar svg{width:20px;height:20px;fill:currentColor}
-#velocidade{min-width:108px;text-align:center;font-size:15px;color:var(--sub)}
+#rolagem{display:flex;align-items:center;gap:14px;padding:6px 16px;border-bottom:1px solid var(--linha)}
+#rolar{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;width:116px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
+#rolar svg{width:18px;height:18px;fill:currentColor}
+#velocidade{flex:1;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
+#velocidade::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--cheio,0%) 100% no-repeat var(--linha)}
+#velocidade::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+#velocidade::-moz-range-track{height:6px;border-radius:3px;background:var(--linha)}
+#velocidade::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+#velocidade::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+#nivel{flex:none;width:1.6em;text-align:right;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
 @media(min-width:720px){#rolagem{padding-inline:calc(50% - 340px)}}
 </style>
 
@@ -338,10 +346,10 @@ function aplicarTamanho(){document.documentElement.style.setProperty('--fs',tama
 $('menor').onclick=()=>{tamanho=Math.max(15,tamanho-2);aplicarTamanho()};
 $('maior').onclick=()=>{tamanho=Math.min(45,tamanho+2);aplicarTamanho()};
 /* ---------- rolagem automática ---------- */
-const VEL_MAX=10;
-let velocidade=Math.min(VEL_MAX,Math.max(1,ler('velocidade',3)));
+const VEL_PADRAO=3,VEL_MAX=20;
+let velocidade=Math.min(VEL_MAX,Math.max(0,ler('velocidade',VEL_PADRAO)));
 let rolando=false,quadro=0,posicao=0,ultimo=0,esperarAte=0,dedoNaTela=false;
-// acompanha o tamanho da letra: no nível 1, uma linha a cada 12 s; no 10, uma a cada 1,2 s
+// acompanha o tamanho da letra: no nível 1, uma linha a cada 12 s; no 20, uma a cada 0,6 s
 const pixelsPorSegundo=()=>velocidade*tamanho*1.5/12;
 const fimDaPagina=()=>document.documentElement.scrollHeight-innerHeight;
 function passo(agora){
@@ -359,21 +367,18 @@ function mostrarRolagem(){
   $('rolar').setAttribute('aria-pressed',rolando);
   $('rolar').querySelector('path').setAttribute('d',rolando?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z');
   $('rolar').querySelector('span').textContent=rolando?'Pausar':'Rolar';
-  $('velocidade').textContent='Velocidade '+velocidade;
-  $('mais-lento').disabled=velocidade===1;$('mais-rapido').disabled=velocidade===VEL_MAX;
+  $('velocidade').value=velocidade;$('nivel').textContent=velocidade;
+  $('velocidade').style.setProperty('--cheio',velocidade/VEL_MAX*100+'%');
 }
 function pararRolagem(){rolando=false;cancelAnimationFrame(quadro);mostrarRolagem()}
 $('rolar').onclick=()=>{
   if(rolando)return pararRolagem();
+  if(!velocidade){velocidade=VEL_PADRAO;gravar('velocidade',velocidade)} // em 0 nada andaria
   if(scrollY>=fimDaPagina()-2)scrollTo(0,0);
   rolando=true;posicao=scrollY;ultimo=performance.now();esperarAte=0;
   quadro=requestAnimationFrame(passo);mostrarRolagem();telaAcesa();
 };
-function mudarVelocidade(d){
-  velocidade=Math.min(VEL_MAX,Math.max(1,velocidade+d));gravar('velocidade',velocidade);mostrarRolagem();
-}
-$('mais-lento').onclick=()=>mudarVelocidade(-1);
-$('mais-rapido').onclick=()=>mudarVelocidade(1);
+$('velocidade').oninput=()=>{velocidade=+$('velocidade').value;gravar('velocidade',velocidade);mostrarRolagem()};
 const esperar=()=>{esperarAte=performance.now()+700};
 addEventListener('touchstart',e=>{if(!e.target.closest('#rolagem'))dedoNaTela=true},{passive:true});
 for(const t of['touchend','touchcancel'])addEventListener(t,()=>{if(dedoNaTela){dedoNaTela=false;esperar()}},{passive:true});
@@ -381,7 +386,7 @@ addEventListener('wheel',esperar,{passive:true});
 // hino que já cabe inteiro na tela não precisa da barra
 function caberNaTela(){
   if(!atual)return;
-  const b=$('rolagem'),conteudo=$('letra').offsetTop+$('letra').offsetHeight;
+  const b=$('rolagem'),conteudo=$('letra').offsetTop+$('letra').offsetHeight-b.offsetHeight;
   b.hidden=conteudo<=innerHeight;
   if(b.hidden&&rolando)pararRolagem();
 }
