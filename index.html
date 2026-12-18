@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Salmos e Hinos</title>
+<meta name="claude:search" content="Hinário Salmos e Hinos para consulta no celular. A pessoa digita o número do hino em um teclado grande e lê a letra na tela, ou busca por título, trecho da letra, autor ou assunto. Visual em preto e branco, com botão para alternar entre claro e escuro. Também chamado de hinário digital, cancioneiro ou letras de hinos evangélicos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="icone-192.png">
+<style>
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#000,#fff);--sub:light-dark(#595959,#b0b0b0);--linha:light-dark(#dcdcdc,#333);--painel:light-dark(#e6e6e6,#141414);--tecla:light-dark(#fff,#2b2b2b);--marca:light-dark(#dedede,#4a4a4a);
+--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--fs:21px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* escolha feita no botão; vale mais que o tema do aparelho */
+:root[data-tema=light][data-tema]{color-scheme:light}:root[data-tema=dark][data-tema]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tema svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>try{const t=JSON.parse(localStorage.getItem('sh-tema'));if(t)document.documentElement.dataset.tema=t}catch{}</script>
+</head>
+<body>
+
+<style>
+#inicio{min-height:100%;display:flex;flex-direction:column}
+.topo{background:var(--bg)}
+.marca{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:720px;width:100%;margin:0 auto;padding:12px 16px 4px}
+.marca a{margin-left:auto;color:var(--sub);font-size:15px;min-height:44px;display:flex;align-items:center;margin-block:-8px}
+.marca .tema{width:44px;height:44px;margin:-8px -10px -8px -6px}
+.marca h1{font:700 19px/1.1 var(--sans);margin:0}
+nav{border-bottom:1px solid var(--linha)}nav>div{display:flex;gap:4px;max-width:720px;margin:0 auto;padding:0 16px}
+nav button{flex:1;min-height:46px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+#atualizar{width:100%;min-height:48px;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:700}
+#numero{flex:1;display:flex;flex-direction:column}
+.palco{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:520px;width:100%;margin:0 auto;padding:16px}
+#quadro{display:flex;gap:10px;justify-content:center}
+#quadro b{width:min(26vw,116px);height:clamp(112px,22vh,176px);display:grid;place-items:center;border:5px solid var(--linha);border-radius:14px;font:700 clamp(62px,13vh,100px)/1 var(--sans);color:var(--ink)}
+#quadro b.tem{border-color:var(--ink)}
+#previa{min-height:58px;text-align:center;display:block;width:100%;padding:4px 8px}
+#previa strong{display:block;font:700 21px/1.25 var(--sans)}
+#previa span{color:var(--sub);font-size:15px}
+#recentes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;min-height:44px}
+#recentes button{min-height:44px;min-width:56px;padding:0 14px;border:1px solid var(--sub);border-radius:22px;font-weight:700}
+#faixa{background:var(--painel);border-top:1px solid var(--linha);padding:10px 12px max(10px,env(safe-area-inset-bottom,0px))}
+#teclas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:496px;margin:0 auto}
+#teclas button{height:clamp(46px,8vh,72px);background:var(--tecla);border-radius:14px;font:700 26px/1 var(--sans)}
+#teclas button:active{background:var(--marca)}
+#teclas .acao{font:700 17px/1 var(--sans)}
+#teclas #abrir{background:var(--ink);color:var(--bg)}
+#teclas #abrir:disabled{background:none;color:var(--sub);cursor:default}
+nav button{white-space:nowrap;padding:0 4px;flex:auto}
+@media(max-height:640px){#recentes{display:none}.palco{gap:8px;padding-block:8px}#quadro b{height:92px;font-size:54px;border-width:4px}}
+</style>
+<main id="inicio">
+  <div class="marca topo">
+    <h1>Salmos e Hinos</h1>
+    <a href="#creditos">Créditos</a>
+    <button class="tema"></button>
+  </div>
+  <nav class="topo"><div role="tablist" aria-label="Formas de busca">
+    <button role="tab" id="aba-numero" aria-controls="numero" aria-selected="true">Número</button>
+    <button role="tab" id="aba-busca" aria-controls="busca" aria-selected="false">Nome ou letra</button>
+    <button role="tab" id="aba-favoritos" aria-controls="favoritos" aria-selected="false">Favoritos</button>
+  </div></nav>
+
+  <button id="atualizar" hidden>Nova versão disponível, toque para atualizar</button>
+
+  <section id="numero" role="tabpanel" aria-labelledby="aba-numero">
+    <div style="flex:1;display:flex"><div class="palco">
+      <div id="quadro" role="img" aria-label="Nenhum número digitado"><b></b><b></b><b></b></div>
+      <button id="previa" aria-live="polite" disabled><span>Carregando o hinário…</span></button>
+      <div id="recentes" aria-label="Abertos recentemente"></div>
+    </div></div>
+    <div id="faixa"><div id="teclas"></div></div>
+  </section>
+
+<style>
+.busca{max-width:720px;width:100%;margin:0 auto;padding:16px}
+#q{width:100%;height:52px;padding:0 16px;font-size:18px;background:var(--bg);border:2px solid var(--ink);border-radius:14px}
+#q::placeholder{color:var(--sub)}
+.info{color:var(--sub);margin:12px 0 4px}
+.lista{list-style:none;margin:0;padding:0}
+.lista a{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:baseline;padding:11px 0;border-bottom:1px solid var(--linha);color:inherit;text-decoration:none}
+.lista b{font:700 20px/1.3 var(--sans);color:var(--ink)}
+.lista strong{display:block;font:700 18px/1.3 var(--sans)}
+.lista small{display:block;font-size:15px;color:var(--sub)}
+mark{background:var(--marca);color:inherit;border-radius:2px}
+summary{min-height:50px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--linha);font:700 18px/1.3 var(--sans);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{font:400 15px var(--sans);color:var(--sub)}
+details h3{font:700 15px var(--sans);color:var(--ink);margin:18px 0 0}
+</style>
+  <section id="busca" class="busca" role="tabpanel" aria-labelledby="aba-busca" hidden>
+    <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar por título, trecho da letra ou autor" placeholder="Título, trecho da letra ou autor">
+    <p class="info" id="info" aria-live="polite"></p>
+    <ol class="lista" id="lista"></ol>
+    <div id="assuntos"></div>
+  </section>
+
+  <section id="favoritos" class="busca" role="tabpanel" aria-labelledby="aba-favoritos" hidden>
+    <p class="info" id="favinfo"></p>
+    <ol class="lista" id="favlista"></ol>
+  </section>
+</main>
+
+<style>
+#leitor header{position:sticky;top:0;z-index:1;display:flex;align-items:center;padding:4px 6px;border-bottom:1px solid var(--linha)}
+#leitor header button{min-width:46px;height:48px;font-weight:700;font-size:17px}
+#leitor header #voltar{padding:0 12px 0 8px;margin-right:auto}
+#fav svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#fav[aria-pressed=true]{color:var(--ink)}#fav[aria-pressed=true] svg{fill:currentColor}
+.capa{padding:22px 20px 4px}
+.capa>div,#letra,#leitor footer>div{max-width:680px;margin:0 auto}
+.capa h2{font:700 clamp(26px,7vw,40px)/1.12 var(--sans);margin:0;display:flex;gap:14px;align-items:baseline}
+.capa h2 b{font-size:1.6em;font-family:var(--sans);font-weight:700;line-height:1;color:var(--ink)}
+.capa p{display:inline-block;margin:14px 0 0;padding:5px 13px;border:1px solid var(--sub);border-radius:999px;color:var(--ink);font-size:14px;font-weight:700;line-height:1.4}
+#letra{padding:22px 20px 32px;font:400 var(--fs)/1.5 var(--sans)}
+#letra .e{display:grid;grid-template-columns:1.5em minmax(0,1fr);margin:0 0 1.15em}
+#letra .e>b{color:var(--ink);font-weight:700}
+#letra .e.sn{grid-template-columns:minmax(0,1fr)}
+#letra .e span span,#letra .c span{display:block;padding-left:1em;text-indent:-1em}
+#letra .c{margin:0 0 1.15em 1.5em;font-weight:700;color:var(--ink)}
+#letra h3{font:700 1.05em/1.3 var(--sans);margin:1.6em 0 .7em}
+#letra h3:first-child{margin-top:0}
+#letra .p{font:400 15px/1.5 var(--sans);color:var(--sub);margin:0 0 1em}
+#letra img{max-width:100%;background:#fff;padding:12px;border-radius:6px}
+#op{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:14px;font:700 16px var(--sans);cursor:pointer}
+#op input{width:22px;height:22px;accent-color:var(--ink)}
+#leitor footer{border-top:1px solid var(--linha);padding:0 12px}
+#leitor footer>div{display:flex;justify-content:space-between;gap:12px}
+#leitor footer a{min-height:64px;display:flex;align-items:center;color:var(--ink);font-weight:700;text-decoration:none;padding:8px}
+#leitor footer a:last-child{text-align:right;margin-left:auto}
+</style>
+<main id="leitor" hidden>
+  <header class="topo">
+    <button id="voltar">‹ Outro número</button>
+    <button id="menor" aria-label="Diminuir a letra">A−</button>
+    <button id="maior" aria-label="Aumentar a letra">A+</button>
+    <button class="tema"></button>
+    <button id="fav" aria-label="Favorito" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
+  </header>
+  <div class="capa"><div><h2 id="titulo" tabindex="-1" style="outline:0"></h2><p id="tema"></p></div></div>
+  <article id="letra"></article>
+  <footer><div id="vizinhos"></div><p class="direitos">Salmos e Hinos, 5ª edição. © 1975 Igreja Evangélica Fluminense. <a href="#creditos">Créditos e direitos</a></p></footer>
+</main>
+
+<style>
+.direitos{max-width:680px;margin:0 auto;padding:4px 8px 20px;font-size:14px;color:var(--sub)}
+.direitos a,#creditos-pg a{color:inherit}
+#creditos-pg header{position:sticky;top:0;padding:4px 6px;border-bottom:1px solid var(--linha)}
+#creditos-pg header a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font-weight:700;text-decoration:none}
+#creditos-pg article{max-width:680px;margin:0 auto;padding:22px 20px 40px;font-size:17px}
+#creditos-pg h2{font:700 28px/1.15 var(--sans);margin:0 0 16px}
+#creditos-pg h3{font:700 19px/1.3 var(--sans);margin:28px 0 6px}
+#creditos-pg p{margin:0 0 12px}
+</style>
+<main id="creditos-pg" hidden>
+  <header class="topo"><a href="#inicio">‹ Voltar</a></header>
+  <article>
+    <h2 id="cred-t" tabindex="-1" style="outline:0">Créditos e direitos</h2>
+    <p>As letras não são de autoria de quem fez este site. Todos os direitos pertencem aos seus titulares.</p>
+    <h3>Hinário</h3>
+    <p>Salmos e Hinos com Músicas Sacras, 5ª edição. © 1975 Igreja Evangélica Fluminense. Todos os direitos reservados.</p>
+    <p>Organizado originalmente por Sarah Poulton Kalley e Robert Reid Kalley, e ampliado por João Gomes da Rocha, que transferiu os seus direitos de compilador à Igreja Evangélica Fluminense em 1947.</p>
+    <p>Site do hinário: <a href="https://salmosehinos.com.br/">salmosehinos.com.br</a></p>
+    <h3>Letras</h3>
+    <p>Autores, tradutores e adaptadores estão indicados ao fim de cada hino, como constam no hinário.</p>
+    <h3>Sobre este site</h3>
+    <p>Projeto pessoal, gratuito e não oficial, feito para consulta durante o culto. Não tem vínculo com a Igreja Evangélica Fluminense nem com qualquer outra igreja ou editora, e não foi autorizado nem revisado por elas.</p>
+    <p>É titular de algum direito e quer corrigir um crédito ou pedir a retirada de um conteúdo? Abra um aviso em <a href="https://github.com/caiocesarbrito/salmos-e-hinos/issues">github.com/caiocesarbrito/salmos-e-hinos/issues</a>.</p>
+  </article>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// minúsculas e sem acento, mantendo 1 caractere por caractere (para o destaque bater)
+const norm=s=>Array.from(s,c=>c.normalize('NFD')[0].toLowerCase()).join('').replace(/[^a-z0-9]/g,' ');
+const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem('sh-'+k))??p}catch{return p}};
+const gravar=(k,v)=>{try{localStorage.setItem('sh-'+k,JSON.stringify(v))}catch{}};
+
+let hinos=[],porId={},num='',aba='numero',atual=null,trava=null,rolagem=0;
+let recentes=ler('recentes',[]),favoritos=ler('favoritos',[]),tamanho=ler('tamanho',21),repetir=ler('repetir',false);
+
+const rotulo=h=>h.num<651?h.num:h.num===651?'C'+h.id.split('-')[1]:'A'+h.id.split('-')[1];
+const versos=h=>h.blocos.filter(b=>b.k==='estrofe'||b.k==='coro').flatMap(b=>b.l);
+const item=(h,linha)=>`<li><a href="#${h.id}"><b>${rotulo(h)}</b><span><strong>${linha?.titulo??esc(h.titulo)}</strong><small>${linha?.trecho??esc(versos(h)[0]||h.secao)}</small></span></a></li>`;
+
+/* ---------- busca por número ---------- */
+$('teclas').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-t="${n}">${n}</button>`).join('')
+  +'<button class="acao" data-t="apagar">Apagar</button><button data-t="0">0</button><button class="acao" id="abrir" data-t="abrir" disabled>Abrir</button>';
+
+function mostrarNumero(){
+  const casas=$('quadro').children;
+  for(let i=0;i<3;i++){const d=num.padStart(3,' ')[i].trim();casas[i].textContent=d;casas[i].className=d?'tem':''}
+  $('quadro').setAttribute('aria-label',num?'Número '+num:'Nenhum número digitado');
+  const n=+num,h=porId[n];
+  let t='<span>Digite o número do hino</span>',ok=false;
+  if(!hinos.length)t='<span>Carregando o hinário…</span>';
+  else if(h){ok=true;t=`<strong>${esc(h.titulo)}</strong><span>${esc(versos(h)[0])}</span>`}
+  else if(n===651||n===652){ok=true;t=n===651?'<strong>Coros</strong><span>27 coros</span>':'<strong>Améns</strong><span>12 partituras</span>'}
+  else if(num)t='<span>Não existe hino com esse número. Vai de 1 a 652.</span>';
+  $('previa').innerHTML=t;$('previa').disabled=$('abrir').disabled=!ok;
+}
+function tecla(t){
+  if(t==='abrir')return abrirNumero();
+  if(t==='apagar')num=num.slice(0,-1);
+  else if(!(t==='0'&&!num))num=num.length>=3?t:num+t;
+  mostrarNumero();
+}
+function abrirNumero(){
+  const n=+num;
+  if(porId[n])location.hash=n;
+  else if(n===651||n===652){$('q').value=n===651?'coros':'améns';num='';mostrarNumero();trocarAba('busca');buscar()}
+}
+$('teclas').onclick=e=>{const b=e.target.closest('button');if(b)tecla(b.dataset.t)};
+$('previa').onclick=abrirNumero;
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(atual){if(e.key==='Escape')voltar();return}
+  if(aba!=='numero'||$('inicio').hidden)return;
+  if(/^\d$/.test(e.key))tecla(e.key);
+  else if(e.key==='Backspace')tecla('apagar');
+  else if(e.key==='Enter'&&!e.target.closest('button')){abrirNumero()}
+});
+function mostrarRecentes(){
+  $('recentes').innerHTML=recentes.filter(i=>porId[i]).slice(0,4).map(i=>`<button data-id="${i}" aria-label="Abrir de novo: ${esc(porId[i].titulo)}">${rotulo(porId[i])}</button>`).join('');
+}
+$('recentes').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id};
+
+/* ---------- busca por nome ou letra ---------- */
+function destacar(txt,ts){
+  const n=norm(txt),m=new Uint8Array(txt.length);
+  for(const t of ts)for(let i=n.indexOf(t);i>=0;i=n.indexOf(t,i+1))if(i===0||n[i-1]===' ')m.fill(1,i,i+t.length);
+  let r='',on=0;
+  for(let i=0;i<txt.length;i++){if(m[i]!==on){on=m[i];r+=on?'<mark>':'</mark>'}r+=esc(txt[i])}
+  return r+(on?'</mark>':'');
+}
+function procurar(q){
+  const f=norm(q).replace(/ +/g,' ').trim(),ts=f.split(' ').filter(Boolean);
+  if(!ts.length)return[];
+  if(/^\d+$/.test(f))return hinos.filter(h=>String(h.num)===f).map(h=>({h,ts}));
+  const r=[];
+  for(const h of hinos){
+    if(!ts.every(t=>h.tudo.includes(' '+t)))continue;
+    let p=ts.every(t=>h.nt.includes(' '+t))?40:0;
+    if(h.nt.trim()===f)p+=60;
+    if(h.nt.includes(' '+f))p+=30;
+    if(h.nl.startsWith(' '+f))p+=35;
+    if(h.nl.includes(' '+f))p+=25;
+    r.push({h,p,ts});
+  }
+  return r.sort((a,b)=>b.p-a.p||a.h.ordem-b.h.ordem);
+}
+function buscar(){
+  const q=$('q').value.trim(),r=procurar(q);
+  $('assuntos').hidden=!!q;$('lista').hidden=!q;
+  $('info').textContent=!q?'Ou escolha pelo assunto:':!r.length?'Nada encontrado. Tente menos palavras.':r.length>60?`${r.length} resultados. Mostrando os 60 primeiros.`:r.length===1?'1 resultado':`${r.length} resultados`;
+  $('lista').innerHTML=r.slice(0,60).map(({h,ts})=>{
+    let melhor=versos(h)[0]||h.secao,nota=0;
+    for(const l of versos(h)){const n=' '+norm(l),k=ts.filter(t=>n.includes(' '+t)).length;if(k>nota){nota=k;melhor=l}}
+    const autor=h.blocos.filter(b=>b.k==='autor').map(b=>b.l[0]).join('; ');
+    if(nota<ts.length){const n=' '+norm(autor);if(ts.every(t=>n.includes(' '+t)))melhor=autor}
+    return item(h,{titulo:destacar(h.titulo,ts),trecho:destacar(melhor,ts)});
+  }).join('');
+}
+$('q').oninput=buscar;
+$('q').onkeydown=e=>{if(e.key==='Enter')$('q').blur()};
+function montarAssuntos(){
+  const g=new Map();
+  for(const h of hinos){if(!g.has(h.secao))g.set(h.secao,new Map());const s=g.get(h.secao);if(!s.has(h.tema))s.set(h.tema,[]);s.get(h.tema).push(h)}
+  $('assuntos').innerHTML=[...g].map(([s,ts])=>`<details><summary>${esc(s)}<span>${[...ts.values()].flat().length}</span></summary>${[...ts].map(([t,hs])=>(t?`<h3>${esc(t)}</h3>`:'')+`<ol class="lista">${hs.map(h=>item(h)).join('')}</ol>`).join('')}</details>`).join('');
+}
+function mostrarFavoritos(){
+  const l=favoritos.map(i=>porId[i]).filter(Boolean).sort((a,b)=>a.ordem-b.ordem);
+  $('favinfo').textContent=l.length?'':'Nenhum favorito ainda. Abra um hino e toque no marcador, no alto da tela.';
+  $('favlista').innerHTML=l.map(h=>item(h)).join('');
+}
+function trocarAba(a){
+  aba=a;
+  for(const x of['numero','busca','favoritos']){$(x).hidden=x!==a;$('aba-'+x).setAttribute('aria-selected',x===a)}
+  if(a==='favoritos')mostrarFavoritos();
+}
+for(const x of['numero','busca','favoritos'])$('aba-'+x).onclick=()=>{trocarAba(x);scrollTo(0,0);if(x==='busca')$('q').focus()};
+
+/* ---------- leitura ---------- */
+// só oferece repetir quando há um único estribilho, logo após a 1ª estrofe, sem instruções especiais
+function podeRepetir(h){
+  const c=h.blocos.filter(b=>b.k==='estrofe'||b.k==='coro');
+  return c.length>2&&c[1].k==='coro'&&c.filter(b=>b.k==='coro').length===1&&!h.blocos.some(b=>b.k==='obs'||b.k==='parte');
+}
+function desenhar(){
+  const h=atual,rep=podeRepetir(h),linhas=l=>l.map(v=>`<span>${esc(v)}</span>`).join('');
+  const coro=rep&&h.blocos.find(b=>b.k==='coro'),hc=b=>`<div class="c">${linhas(b.l)}</div>`;
+  let pe='',corpo='';
+  for(const b of h.blocos){
+    if(b.k==='estrofe'){corpo+=`<div class="e${b.n?'':' sn'}">${b.n?`<b>${b.n}</b>`:''}<span>${linhas(b.l)}</span></div>`;if(coro&&repetir)corpo+=hc(coro)}
+    else if(b.k==='coro'){if(!(coro&&repetir))corpo+=hc(b)}
+    else if(b.k==='parte')corpo+=`<h3>${esc(b.l[0])}</h3>`;
+    else if(b.k==='img')corpo+=`<p><img src="${esc(b.l[0])}" alt="Partitura do ${esc(h.titulo)}"></p>`;
+    else if(b.k==='nota')pe+=`<p class="p">Nota: ${esc(b.l[0])}</p>`;
+    else corpo+=`<p class="p">${esc(b.l[0])}</p>`;
+  }
+  $('letra').innerHTML=(rep?`<label id="op"><input type="checkbox" id="repetir"${repetir?' checked':''}>Repetir o estribilho após cada estrofe</label>`:'')+corpo+pe;
+}
+$('letra').onchange=e=>{if(e.target.id==='repetir'){repetir=e.target.checked;gravar('repetir',repetir);desenhar();$('repetir').focus()}};
+function aplicarTamanho(){document.documentElement.style.setProperty('--fs',tamanho+'px');gravar('tamanho',tamanho)}
+$('menor').onclick=()=>{tamanho=Math.max(15,tamanho-2);aplicarTamanho()};
+$('maior').onclick=()=>{tamanho=Math.min(45,tamanho+2);aplicarTamanho()};
+/* ---------- tema claro/escuro ---------- */
+const raiz=document.documentElement,sistema=matchMedia('(prefers-color-scheme:dark)');
+const coresTopo=[...document.querySelectorAll('meta[name=theme-color]')];
+const temaAtual=()=>raiz.dataset.tema||raiz.dataset.theme||(sistema.matches?'dark':'light');
+const SOL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const LUA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>';
+function mostrarTema(){
+  const escuro=temaAtual()==='dark';
+  for(const b of document.querySelectorAll('.tema')){
+    b.innerHTML=escuro?SOL:LUA;
+    b.title=escuro?'Usar tema claro':'Usar tema escuro';
+    b.setAttribute('aria-label',b.title);
+  }
+  for(const m of coresTopo)m.content=escuro?'#000000':'#ffffff';
+}
+for(const b of document.querySelectorAll('.tema'))b.onclick=()=>{
+  raiz.dataset.tema=temaAtual()==='dark'?'light':'dark';
+  gravar('tema',raiz.dataset.tema);mostrarTema();
+};
+sistema.addEventListener('change',mostrarTema);
+const vigiaTema=new MutationObserver(mostrarTema);
+vigiaTema.observe(raiz,{attributeFilter:['data-theme']});
+mostrarTema();
+
+$('fav').onclick=()=>{
+  favoritos=favoritos.includes(atual.id)?favoritos.filter(i=>i!==atual.id):[...favoritos,atual.id];
+  gravar('favoritos',favoritos);$('fav').setAttribute('aria-pressed',favoritos.includes(atual.id));
+};
+async function telaAcesa(){ // mantém a tela ligada durante o hino, onde o navegador permite
+  try{if(atual&&!trava){trava=await navigator.wakeLock.request('screen');trava.onrelease=()=>trava=null}
+  else if(!atual&&trava)await trava.release()}catch{}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)telaAcesa()});
+function voltar(){location.hash='inicio'}
+$('voltar').onclick=voltar;
+
+function rota(){
+  const h=porId[location.hash.slice(1)];
+  if(!atual&&h)rolagem=scrollY;
+  const antes=atual;atual=h||null;
+  const cred=location.hash==='#creditos';
+  $('inicio').hidden=!!h||cred;$('leitor').hidden=!h;$('creditos-pg').hidden=!cred;
+  if(cred){scrollTo(0,0);$('cred-t').focus({preventScroll:true});telaAcesa();return}
+  if(h){
+    $('titulo').innerHTML=(h.num<651?`<b>${h.num}</b>`:'')+`<span>${esc(h.titulo)}</span>`;
+    $('tema').textContent=[h.secao,h.tema].filter(Boolean).join(', ');
+    $('fav').setAttribute('aria-pressed',favoritos.includes(h.id));
+    $('voltar').textContent=aba==='numero'?'‹ Outro número':'‹ Voltar';
+    const a=hinos[h.ordem-1],p=hinos[h.ordem+1],n=x=>x.num<651?x.num:x.titulo;
+    $('vizinhos').innerHTML=(a?`<a href="#${a.id}">‹ ${esc(n(a))}</a>`:'')+(p?`<a href="#${p.id}">${esc(n(p))} ›</a>`:'');
+    desenhar();scrollTo(0,0);$('titulo').focus({preventScroll:true});
+    recentes=[h.id,...recentes.filter(i=>i!==h.id)].slice(0,8);gravar('recentes',recentes);
+  }else{
+    if(antes){num='';scrollTo(0,rolagem)}
+    mostrarNumero();mostrarRecentes();if(aba==='favoritos')mostrarFavoritos();
+  }
+  telaAcesa();
+}
+addEventListener('hashchange',rota);
+
+/* ---------- início ---------- */
+async function carregar(){
+  try{
+    const r=await fetch('hinos.json');if(!r.ok)throw r.status;
+    hinos=await r.json();
+  }catch{
+    $('previa').innerHTML='<span>Não foi possível carregar o hinário. Toque para tentar de novo.</span>';
+    $('previa').disabled=false;$('previa').onclick=()=>{$('previa').onclick=abrirNumero;mostrarNumero();carregar()};return;
+  }
+  hinos.forEach((h,i)=>{
+    h.ordem=i;porId[h.id]=h;
+    const c=s=>' '+norm(s).replace(/ +/g,' ').trim()+' ';
+    h.nt=c(h.titulo);h.nl=c(versos(h).join(' '));
+    h.tudo=h.nt+h.nl+c(h.secao+' '+h.tema+' '+h.blocos.filter(b=>b.k==='autor'||b.k==='parte').map(b=>b.l[0]).join(' '));
+  });
+  montarAssuntos();buscar();rota();
+}
+aplicarTamanho();mostrarNumero();
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({num,aba,q:$('q').value}));
+const iniciar=d=>{if(d?.aba){num=d.num||'';$('q').value=d.q||'';trocarAba(d.aba)}carregar()};
+hot?.ready?hot.ready(iniciar):iniciar(hot?.data);
+addEventListener('claude:export',e=>e.detail.setRows('#lista',hinos.map(h=>({'Número':h.num,'Título':h.titulo,'Assunto':[h.secao,h.tema].filter(Boolean).join(', '),'Letra':versos(h).join(' / ')}))));
+
+// Baixa a versão nova em segundo plano e só troca quando a pessoa toca no aviso
+async function vigiarVersao(){
+  const sw=navigator.serviceWorker,reg=await sw.register('sw.js');
+  let pediu=false;
+  const avisar=()=>{if(reg.waiting&&sw.controller)$('atualizar').hidden=false};
+  avisar();
+  const acompanhar=()=>{
+    const novo=reg.installing;
+    novo?.addEventListener('statechange',()=>{if(novo.state==='installed')avisar()});
+  };
+  acompanhar(); // a versão nova pode já estar sendo baixada neste momento
+  reg.addEventListener('updatefound',acompanhar);
+  $('atualizar').onclick=()=>{
+    if(!reg.waiting)return location.reload();
+    pediu=true;$('atualizar').textContent='Atualizando…';
+    reg.waiting.postMessage('atualizar');
+  };
+  sw.addEventListener('controllerchange',()=>{if(pediu)location.reload()});
+  if(sw.controller)reg.update().catch(()=>{});
+  // o app instalado pode ficar dias aberto: confere de novo ao voltar para ele
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update().catch(()=>{})});
+}
+
+// Fora do Claude (GitHub Pages ou servidor próprio): instala como app e funciona sem internet
+if(self===top&&'serviceWorker'in navigator&&!location.hostname.endsWith('claude.ai')&&!location.hostname.endsWith('claudeusercontent.com')){
+  document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-192.png">');
+  vigiarVersao().catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
