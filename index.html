@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Hinário Salmos e Hinos para consulta no celular. A pessoa digita o número do hino em um teclado grande e lê a letra na tela, ou busca por título, trecho da letra, autor ou assunto. Visual em preto e branco, com botão para alternar entre claro e escuro. Também chamado de hinário digital, cancioneiro ou letras de hinos evangélicos.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)">
 <link rel="icon" href="icone-192.png">
@@ -38,7 +38,8 @@ try{const t=JSON.parse(localStorage.getItem('sh-tema'));if(t)document.documentEl
 <style>
 #inicio{min-height:100%;display:flex;flex-direction:column}
 .topo{background:var(--bg)}
-.marca{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:720px;width:100%;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 4px}
+/* fixa, sólida e atrás da barra de status: sem isso o iPhone desfoca o texto do topo no app instalado */
+.marca{position:sticky;top:0;z-index:2;max-width:none!important;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:720px;width:100%;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,calc(50% - 344px)) 4px}
 .marca a{margin-left:auto;color:var(--sub);font-size:15px;min-height:44px;display:flex;align-items:center;margin-block:-8px}
 .marca .tema{width:44px;height:44px;margin:-8px -10px -8px -6px}
 .marca h1{font:700 19px/1.1 var(--sans);margin:0}
@@ -133,7 +134,7 @@ details h3{font:700 15px var(--sans);color:var(--ink);margin:18px 0 0}
 </main>
 
 <style>
-#barra{position:sticky;top:0;z-index:1;padding-top:env(safe-area-inset-top,0px)}
+#barra{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
 #leitor header{display:flex;align-items:center;padding:4px 6px;border-bottom:1px solid var(--linha)}
 #leitor header button{min-width:46px;height:48px;font-weight:700;font-size:17px}
 #leitor header #voltar{padding:0 12px 0 8px;margin-right:auto}
@@ -201,7 +202,7 @@ details h3{font:700 15px var(--sans);color:var(--ink);margin:18px 0 0}
 <style>
 .direitos{max-width:680px;margin:0 auto;padding:4px 8px 20px;font-size:14px;color:var(--sub)}
 .direitos a,#creditos-pg a{color:inherit}
-#creditos-pg header{position:sticky;top:0;padding:calc(4px + env(safe-area-inset-top,0px)) 6px 4px;border-bottom:1px solid var(--linha)}
+#creditos-pg header{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(4px + env(safe-area-inset-top,0px)) 6px 4px;border-bottom:1px solid var(--linha)}
 #creditos-pg header a{display:inline-flex;align-items:center;min-height:48px;padding:0 8px;font-weight:700;text-decoration:none}
 #creditos-pg article{max-width:680px;margin:0 auto;padding:22px 20px 40px;font-size:17px}
 #creditos-pg h2{font:700 28px/1.15 var(--sans);margin:0 0 16px}
